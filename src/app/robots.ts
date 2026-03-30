@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/go/"],
+      disallow: ["/go/", "/lp/", "/api/"],
     },
     sitemap: "https://the-paramedics.org/sitemap.xml",
   };

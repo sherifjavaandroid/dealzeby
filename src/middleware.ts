@@ -67,6 +67,11 @@ export function middleware(request: NextRequest) {
     response.headers.set("Referrer-Policy", "no-referrer");
   }
 
+  // noindex/nofollow for LP and /go routes — hide from search engines
+  if (pathname.startsWith("/lp") || pathname.startsWith("/go/")) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   return response;
 }
 
